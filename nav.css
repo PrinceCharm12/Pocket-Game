@@ -1,0 +1,87 @@
+/* Shared by index.html and pocket-arcade.html: animated nav buttons + page transition */
+
+.nav-btn {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .9rem 1.6rem;
+  border-radius: 14px;
+  text-decoration: none;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+.nav-btn .arr { display: inline-block; transition: transform .25s ease; }
+.nav-btn:hover { transform: translateY(-2px); filter: brightness(1.06); }
+.nav-btn:hover .arr.fwd { transform: translateX(6px); }
+.nav-btn:hover .arr.back { transform: translateX(-6px); }
+.nav-btn:active, .nav-btn.leaving { transform: translateY(3px) scale(.97); }
+.nav-btn:focus-visible { outline: 3px solid #ffb938; outline-offset: 3px; }
+.nav-btn.leaving .arr.fwd { transform: translateX(14px); }
+.nav-btn.leaving .arr.back { transform: translateX(-14px); }
+
+/* Main site button: Pocket Arcade */
+.arcade-link {
+  background: #ff8fa3;
+  color: #2a1020;
+  font-family: "Bricolage Grotesque", "Figtree", system-ui, sans-serif;
+  font-size: 1.2rem;
+  box-shadow: 0 5px 0 #c4627a;
+}
+.arcade-link:active, .arcade-link.leaving { box-shadow: 0 2px 0 #c4627a; }
+
+/* Arcade page button: BACK TO HOME */
+.home-btn {
+  align-self: flex-start;
+  background: #ff5c8a;
+  color: #fff;
+  font-family: Bungee, Impact, sans-serif;
+  font-weight: 400;
+  font-size: 15px;
+  letter-spacing: 1px;
+  padding: 10px 18px;
+  box-shadow: 0 5px 0 #b33a60;
+}
+.home-btn:active, .home-btn.leaving { box-shadow: 0 2px 0 #b33a60; }
+
+/* Ripple that grows from the click point */
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .55);
+  transform: scale(0);
+  animation: ripple .6s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes ripple { to { transform: scale(1); opacity: 0; } }
+
+/* Page transition: the colour wipe slides up to cover the page, then slides away on the next one */
+.page-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: linear-gradient(135deg, #ff5c8a, #ffb938 55%, #2de2c4);
+  transform: translateY(100%);
+  visibility: hidden;
+  pointer-events: none;
+}
+.page-wipe.enter { animation: wipeOut .55s .05s cubic-bezier(.7, 0, .3, 1) forwards; }
+.page-wipe.leave { animation: wipeIn .45s cubic-bezier(.7, 0, .3, 1) forwards; }
+@keyframes wipeIn {
+  from { transform: translateY(100%); visibility: visible; }
+  to   { transform: translateY(0);    visibility: visible; }
+}
+@keyframes wipeOut {
+  from { transform: translateY(0);     visibility: visible; }
+  to   { transform: translateY(-100%); visibility: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-wipe { display: none; }
+  .ripple { display: none; }
+  .nav-btn, .nav-btn .arr { transition: none; }
+}
